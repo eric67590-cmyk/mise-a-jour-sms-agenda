@@ -1,0 +1,30 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'fr.ozetre.rdv'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'fr.ozetre.rdv'
+        minSdk 26
+        targetSdk 35
+        versionCode 67
+        versionName '0.42.0'
+    }
+    signingConfigs {
+        debug {
+            def ks = file('keystore/ozetre.p12')
+            if (ks.exists()) {
+                storeFile ks
+                storeType 'PKCS12'
+                storePassword 'ozetre2024'
+                keyAlias 'ozetre'
+                keyPassword 'ozetre2024'
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+    }
+}
